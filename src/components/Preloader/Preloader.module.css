@@ -1,0 +1,115 @@
+.root { position: fixed; inset: 0; z-index: 900; pointer-events: all; }
+
+.panel, .panelCobalt { position: absolute; inset: 0; }
+.panelCobalt { background: var(--cobalt); }
+.panel {
+  background: var(--ink); color: var(--paper);
+  display: grid; grid-template-rows: auto 1fr auto; gap: 1.5rem;
+  padding: var(--gutter);
+  overflow: hidden;
+}
+
+/* Latar statis: grid tipis + satu cahaya lembut. Tidak ada animasi per frame. */
+.panel::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background:
+    linear-gradient(rgba(243,236,220,.045) 1px, transparent 1px) 0 0 / 64px 64px,
+    linear-gradient(90deg, rgba(243,236,220,.045) 1px, transparent 1px) 0 0 / 64px 64px;
+  mask-image: radial-gradient(ellipse at 70% 40%, #000 0%, transparent 75%);
+}
+.glow {
+  position: absolute; width: 60vmax; height: 60vmax; right: -18vmax; top: -22vmax;
+  border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, rgba(125,156,255,.22), transparent 62%);
+  animation: drift 9s ease-in-out infinite alternate;
+}
+@keyframes drift { to { transform: translate3d(-6vmax, 5vmax, 0) scale(1.08); } }
+
+.top, .stage, .bottom { position: relative; }
+.top { display: flex; justify-content: space-between; gap: 1rem; color: rgba(243,236,220,.7); }
+.dot {
+  display: inline-block; width: .45rem; height: .45rem; margin-right: .55rem; vertical-align: .05em;
+  border-radius: 50%; background: rgba(243,236,220,.4);
+  animation: blink 1s steps(1) infinite;
+}
+.dotOn { background: var(--cobalt-soft); box-shadow: 0 0 .6rem var(--cobalt-soft); animation: none; }
+@keyframes blink { 50% { opacity: .2; } }
+
+/* Kedua tahap ditumpuk di sel grid yang sama. */
+.stage { display: grid; min-height: 0; }
+.load, .gate { grid-area: 1 / 1; min-width: 0; }
+
+.mask { display: block; overflow: hidden; }
+
+/* ── tahap 1: loading ── */
+.load { align-self: end; display: grid; gap: .4rem; }
+.num {
+  display: block;
+  font-size: clamp(6rem, 22vw, 19rem);
+  font-weight: 800; font-stretch: 112%;
+  letter-spacing: -0.06em; line-height: .86;
+  font-variant-numeric: tabular-nums;
+}
+.loadLabel { display: block; color: rgba(243,236,220,.55); }
+
+/* ── tahap 2: gerbang ── */
+.gate { align-self: center; display: grid; gap: clamp(1rem, 2.4vw, 1.75rem); }
+.hello { color: var(--cobalt-soft); }
+.name {
+  display: grid;
+  font-size: clamp(3.4rem, 11.5vw, 10.5rem);
+  font-weight: 800; font-stretch: 112%;
+  letter-spacing: -0.045em; line-height: .9;
+}
+.nameLine { display: block; padding-bottom: .06em; }
+.name .serif { font-weight: 400; letter-spacing: -0.02em; color: var(--cobalt-soft); }
+.role { max-width: 34ch; font-size: clamp(1rem, 1.6vw, 1.25rem); color: rgba(243,236,220,.75); }
+
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-top: .5rem; }
+.enter {
+  display: inline-flex; align-items: center; gap: 1rem;
+  min-height: 3.5rem; padding: 0 1.1rem 0 1.75rem;
+  border-radius: 999px;
+  background: var(--paper); color: var(--ink);
+  font-size: 1.05rem; font-weight: 700; letter-spacing: -0.01em;
+  transition: background .3s var(--ease-out), color .3s var(--ease-out), transform .3s var(--ease-out);
+}
+.arrow {
+  display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 50%;
+  background: var(--ink); color: var(--paper);
+  transition: transform .4s var(--ease-out), background .3s;
+}
+.enter:hover, .enter:focus-visible { background: var(--cobalt-soft); }
+.enter:hover .arrow, .enter:focus-visible .arrow { transform: translateX(.3rem); }
+.enter:active { transform: scale(.97); }
+.enter:focus-visible { outline: 2px solid var(--paper); outline-offset: 4px; }
+.hint { color: rgba(243,236,220,.5); }
+.hint kbd {
+  font: inherit; margin-left: .35rem; padding: .2rem .45rem;
+  border: 1px solid rgba(243,236,220,.25); border-radius: .35rem;
+}
+
+/* ── bawah: progres + bahasa ── */
+.bottom { display: grid; gap: 1rem; }
+.barTrack { height: 2px; background: rgba(243, 236, 220, .15); }
+.bar { height: 100%; background: var(--cobalt-soft); transform-origin: left; transform: scaleX(0); }
+.langs { display: flex; gap: .35rem; justify-self: end; }
+.lang {
+  min-width: 2.75rem; min-height: 2.75rem; padding: 0 .6rem; border-radius: 999px;
+  color: rgba(243,236,220,.6); border: 1px solid rgba(243,236,220,.18);
+  transition: color .25s, border-color .25s, background .25s;
+}
+.lang:hover { color: var(--paper); border-color: rgba(243,236,220,.5); }
+.langOn { color: var(--ink); background: var(--paper); border-color: var(--paper); }
+.lang:focus-visible { outline: 2px solid var(--cobalt-soft); outline-offset: 2px; }
+
+@media (max-width: 767px) {
+  .top > :first-child { display: none; }
+  .top { justify-content: flex-end; }
+  .hint { display: none; }
+  .langs { justify-self: start; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glow, .dot { animation: none; }
+}

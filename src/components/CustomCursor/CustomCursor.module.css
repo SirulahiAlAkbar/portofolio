@@ -1,0 +1,51 @@
+.root { position: fixed; inset: 0; z-index: 950; pointer-events: none; opacity: 0; transition: opacity .3s; }
+.root[data-visible='true'] { opacity: 1; }
+
+.ringWrap, .dotWrap { position: fixed; left: 0; top: 0; will-change: transform; }
+
+.dot {
+  width: 8px; height: 8px; margin: -4px 0 0 -4px;
+  border-radius: 50%; background: var(--cobalt);
+  transition: transform .3s var(--ease-out), opacity .2s;
+}
+
+.ring {
+  width: 38px; height: 38px; margin: -19px 0 0 -19px;
+  border-radius: 50%;
+  border: 1px solid var(--ink);
+  display: grid; place-items: center;
+  transition: width .45s var(--ease-out), height .45s var(--ease-out), margin .45s var(--ease-out),
+    background .35s, border-color .35s, transform .3s var(--ease-out);
+  border-color: var(--paper);
+}
+/* the plain ring inverts whatever is under it, so it reads on every section */
+.ringLayer[data-state='default'], .ringLayer[data-state='link'] { mix-blend-mode: difference; }
+
+.label {
+  font-family: var(--f-mono); font-size: .66rem; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--paper);
+  animation: pop .35s var(--ease-out);
+}
+@keyframes pop { from { opacity: 0; transform: scale(.6); } }
+
+/* states */
+[data-state='link'] .ring { width: 64px; height: 64px; margin: -32px 0 0 -32px; background: var(--paper); }
+[data-state='link'] .dot { transform: scale(0); }
+
+[data-state='view'] .ring,
+[data-state='drag'] .ring,
+[data-state='play'] .ring,
+[data-state='copy'] .ring,
+[data-state='close'] .ring {
+  width: 88px; height: 88px; margin: -44px 0 0 -44px;
+  background: var(--ink); border-color: var(--ink);
+}
+[data-state='drag'] .ring { background: var(--cobalt); border-color: var(--cobalt); }
+[data-state='drag'] .label { color: var(--paper); }
+[data-state='play'] .ring { width: 64px; height: 64px; margin: -32px 0 0 -32px; background: var(--paper); border-color: var(--ink); }
+[data-state='play'] .label { color: var(--ink); }
+[data-state='view'] .dot, [data-state='drag'] .dot, [data-state='copy'] .dot, [data-state='close'] .dot { transform: scale(0); }
+
+[data-state='hide'] .ring, [data-state='hide'] .dot { transform: scale(0); }
+
+[data-down='true'] .ring { transform: scale(.85); }

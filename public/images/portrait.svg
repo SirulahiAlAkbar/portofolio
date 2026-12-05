@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000">
+  <defs>
+    <pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r="2.2" fill="#0f1424"/></pattern>
+    <clipPath id="head"><path d="M400 170 C 540 170 600 280 590 400 C 580 520 520 600 400 600 C 280 600 220 520 210 400 C 200 280 260 170 400 170 Z"/></clipPath>
+  </defs>
+  <rect width="800" height="1000" fill="#e8dfcc"/>
+  <rect x="0" y="640" width="800" height="360" fill="#0f1424"/>
+  <path d="M120 1000 C 140 780 260 680 400 680 C 540 680 660 780 680 1000 Z" fill="#0047ab"/>
+  <rect x="350" y="560" width="100" height="140" fill="#0f1424"/>
+  <g clip-path="url(#head)"><rect width="800" height="1000" fill="url(#dots)"/><rect x="400" width="400" height="1000" fill="#0f1424" opacity=".85"/></g>
+  <path d="M220 330 C 240 180 380 120 500 160 C 600 200 620 300 590 360 C 560 280 470 250 400 260 C 320 270 250 300 220 330 Z" fill="#0f1424"/>
+  <circle cx="640" cy="180" r="44" fill="#0047ab"/>
+  <text x="40" y="70" font-family="monospace" font-size="22" fill="#0f1424" letter-spacing="5">POTRET SEMENTARA · GANTI DENGAN FOTO</text>
+</svg>

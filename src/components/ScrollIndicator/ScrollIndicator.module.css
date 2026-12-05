@@ -1,0 +1,19 @@
+.root { position: relative; width: 6.6rem; height: 6.6rem; display: grid; place-items: center; }
+.svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.track { fill: none; stroke: rgba(15,20,36,.14); stroke-width: 1; }
+.progress { fill: none; stroke: var(--cobalt); stroke-width: 2; transform: rotate(-90deg); transform-origin: 50% 50%; }
+.spin { transform-origin: 60px 60px; animation: spin 14s linear infinite; }
+.root:hover .spin { animation-duration: 5s; }
+.text { font-family: var(--f-mono); font-size: 9.4px; letter-spacing: .14em; text-transform: uppercase; fill: var(--ink); }
+.arrow {
+  width: 2.4rem; height: 2.4rem; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--ink); color: var(--paper);
+  transition: background .3s, transform .5s var(--ease-out);
+}
+.root:hover .arrow { background: var(--cobalt); transform: translateY(4px); }
+.root:hover .arrow svg { animation: bob .9s var(--ease-io) infinite alternate; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes bob { to { transform: translateY(3px); } }
+
+@media (max-width: 767px) { .root { width: 5.2rem; height: 5.2rem; } }

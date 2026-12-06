@@ -78,7 +78,7 @@ export default function About() {
 
   return (
     <section id="about" ref={root} className={styles.section}>
-      <span className="section-label">03 — {sections[2].label}</span>
+      <span className="section-label">02 — {sections[1].label}</span>
 
       <p className={styles.statement} data-statement>
         {words.map((w, i) => (

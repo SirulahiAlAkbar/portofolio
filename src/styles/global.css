@@ -41,7 +41,6 @@ body {
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
 }
-body.is-loading { overflow: hidden; }
 
 ::selection { background: var(--cobalt); color: var(--paper); }
 
@@ -53,8 +52,6 @@ ul, ol { padding: 0; list-style: none; }
 
 :focus-visible { outline: 2px solid var(--cobalt); outline-offset: 3px; }
 
-/* hide native cursor only when our custom cursor is active (fine pointers) */
-html.has-custom-cursor, html.has-custom-cursor * { cursor: none !important; }
 
 .skip-link {
   position: fixed; left: 1rem; top: -4rem; z-index: 1000;

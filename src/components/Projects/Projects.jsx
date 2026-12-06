@@ -96,7 +96,7 @@ export default function Projects() {
   return (
     <section id="work" ref={root} className={styles.section}>
       <header className={styles.head}>
-        <span className="section-label">04 — {sections[3].label}</span>
+        <span className="section-label">03 — {sections[2].label}</span>
         <SplitText
           as="h2"
           data-title

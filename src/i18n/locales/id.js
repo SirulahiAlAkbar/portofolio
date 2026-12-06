@@ -136,7 +136,7 @@ export default {
       hint: 'atau tekan',
     },
     cursor: { view: 'Lihat', drag: 'Seret', play: 'Main', copy: 'Salin', close: 'Tutup' },
-    scroll: { aria: 'Gulir ke playground', ring: 'Gulir & main · Gulir & main · ' },
+    scroll: { aria: 'Gulir ke bawah', ring: 'Gulir ke bawah · Gulir ke bawah · ' },
     playground: {
       title: ['Meja', 'komponen', 'lepas.'],
       copy: 'Enam belas benda, satu aturan: semuanya punya bobot. Mirip merakit rangkaian — mulai dari komponen lepas, lalu cari tahu bagaimana semuanya bekerja bersama.',

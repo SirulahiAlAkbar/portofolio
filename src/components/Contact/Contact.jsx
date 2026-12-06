@@ -51,7 +51,7 @@ export default function Contact() {
 
   return (
     <section id="contact" ref={root} className={styles.section}>
-      <span className="section-label">06 — {sections[5].label}</span>
+      <span className="section-label">05 — {sections[4].label}</span>
 
       <div className={styles.headRow}>
       <SplitText

@@ -124,7 +124,7 @@ export default {
       hint: 'oder drücke',
     },
     cursor: { view: 'Ansehen', drag: 'Ziehen', play: 'Spielen', copy: 'Kopieren', close: 'Schließen' },
-    scroll: { aria: 'Zum Playground scrollen', ring: 'Scroll & spiel · Scroll & spiel · ' },
+    scroll: { aria: 'Nach unten scrollen', ring: 'Nach unten · Nach unten · ' },
     playground: {
       title: ['Tisch', 'voller', 'Teile.'],
       copy: 'Sechzehn Objekte, eine Regel: Alles hat Gewicht. Wie beim Aufbau einer Schaltung — erst lose Teile, dann herausfinden, wie sie zusammenwirken.',

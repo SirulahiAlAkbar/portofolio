@@ -1,24 +1,17 @@
-import { lazy, Suspense, useRef } from 'react'
+import { useRef } from 'react'
 import { useContent } from '../../i18n'
 import { gsap, useGSAP, EASE } from '../../animations/gsapConfig'
 import { useAppState } from '../../hooks/useAppState'
-import { useInView } from '../../hooks/useInView'
-import { useIsMobile } from '../../hooks/useMediaQuery'
 import SplitText from '../SplitText/SplitText'
 import ScrollIndicator from '../ScrollIndicator/ScrollIndicator'
 import styles from './Hero.module.css'
 
-const HeroScene = lazy(() => import('../../scenes/HeroScene'))
-
 export default function Hero() {
-  const { ready, warm, reduced, touch } = useAppState()
+  const { ready, reduced } = useAppState()
   const { hero, site } = useContent()
-  const mobile = useIsMobile()
   const root = useRef(null)
-  const scrollRef = useRef(0)
-  const inView = useInView(root)
 
-  // Entrance — plays once the preloader curtain lifts
+  // Entrance on load
   useGSAP(
     () => {
       if (!ready) return
@@ -34,75 +27,14 @@ export default function Hero() {
     { scope: root, dependencies: [ready, reduced] },
   )
 
-  // Scroll-out: lines slide apart, 3D scene drifts upward
-  useGSAP(
-    () => {
-      const st = {
-        trigger: root.current,
-        start: 'top top',
-        end: 'bottom top',
-        scrub: true,
-        onUpdate: (self) => (scrollRef.current = self.progress),
-      }
-      if (reduced) {
-        gsap.timeline({ scrollTrigger: st })
-        return
-      }
-      gsap
-        .timeline({ scrollTrigger: st })
-        .to('[data-line="0"]', { xPercent: -18, ease: 'none' }, 0)
-        .to('[data-line="1"]', { xPercent: 22, ease: 'none' }, 0)
-        .to('[data-line="2"]', { xPercent: -8, ease: 'none' }, 0)
-        .to('[data-fade]', { opacity: 0, y: -40, ease: 'none' }, 0)
-    },
-    { scope: root, dependencies: [reduced] },
-  )
-
-  // Pointer parallax on the headline (desktop only)
-  useGSAP(
-    () => {
-      if (touch || reduced) return
-      const layers = gsap.utils.toArray('[data-depth]', root.current)
-      const setters = layers.map((el) => ({
-        depth: parseFloat(el.dataset.depth),
-        x: gsap.quickTo(el, 'x', { duration: 1.2, ease: 'power3' }),
-        y: gsap.quickTo(el, 'y', { duration: 1.2, ease: 'power3' }),
-      }))
-      const onMove = (e) => {
-        const nx = e.clientX / window.innerWidth - 0.5
-        const ny = e.clientY / window.innerHeight - 0.5
-        setters.forEach((s) => {
-          s.x(nx * s.depth * 60)
-          s.y(ny * s.depth * 30)
-        })
-      }
-      root.current.addEventListener('pointermove', onMove)
-      return () => root.current?.removeEventListener('pointermove', onMove)
-    },
-    { scope: root, dependencies: [touch, reduced] },
-  )
-
   const lines = [
-    <span data-line="0" data-depth="0.4" className={styles.l0}>{hero.lines[0]}</span>,
-    <span data-line="1" data-depth="0.9" className={`${styles.l1} serif accent`}>{hero.lines[1]}</span>,
-    <span data-line="2" data-depth="0.6" className={styles.l2}>{hero.lines[2]}</span>,
+    <span data-line="0" className={styles.l0}>{hero.lines[0]}</span>,
+    <span data-line="1" className={`${styles.l1} serif accent`}>{hero.lines[1]}</span>,
+    <span data-line="2" className={styles.l2}>{hero.lines[2]}</span>,
   ]
 
   return (
-    <section id="hero" ref={root} className={styles.hero} data-cursor={touch ? undefined : 'play'}>
-      <div className={styles.canvas}>
-        <Suspense fallback={null}>
-          <HeroScene
-            eventTarget={root}
-            ready={ready}
-            active={inView && warm}
-            scrollRef={scrollRef}
-            mobile={mobile}
-            reduced={reduced}
-          />
-        </Suspense>
-      </div>
-
+    <section id="hero" ref={root} className={styles.hero}>
       <div className={styles.top}>
         <span className="mono" data-fade>
           {site.name}
@@ -123,11 +55,8 @@ export default function Hero() {
 
       <div className={styles.bottom}>
         <div data-fade>
-          <ScrollIndicator target="#playground" />
+          <ScrollIndicator target="#about" />
         </div>
-        <p className={styles.hint} data-fade>
-          <span className="mono">{touch ? hero.hintTouch : hero.hintPointer}</span>
-        </p>
         <p className={styles.intro} data-fade>
           {hero.intro}
         </p>

@@ -124,7 +124,7 @@ export default {
       hint: 'or press',
     },
     cursor: { view: 'View', drag: 'Drag', play: 'Play', copy: 'Copy', close: 'Close' },
-    scroll: { aria: 'Scroll to the playground', ring: 'Scroll & play · Scroll & play · ' },
+    scroll: { aria: 'Scroll down', ring: 'Scroll down · Scroll down · ' },
     playground: {
       title: ['Loose', 'parts', 'table.'],
       copy: 'Sixteen objects, one rule: everything has weight. A bit like building a circuit — start with loose parts, then work out how they behave together.',

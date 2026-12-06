@@ -28,7 +28,7 @@ export const site = {
 }
 
 /** Urutan section. Labelnya ada di file bahasa (sections). */
-export const sectionIds = ['hero', 'playground', 'about', 'work', 'skills', 'contact']
+export const sectionIds = ['hero', 'about', 'work', 'skills', 'contact']
 
 /**
  * Data proyek yang tidak diterjemahkan. Judul, kategori, komponen, ringkasan

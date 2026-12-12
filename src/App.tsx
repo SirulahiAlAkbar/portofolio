@@ -5,6 +5,7 @@ import Loader from './components/Loader';
 import Cursor from './components/Cursor';
 import Nav from './components/Nav';
 import Hero from './sections/Hero';
+import Marquee from './components/Marquee';
 import About from './sections/About';
 import Experience from './sections/Experience';
 import Projects from './sections/Projects';
@@ -42,6 +43,7 @@ export default function App() {
         <Nav />
         <main>
           <Hero />
+          <Marquee />
           <Projects />
           <Experience />
           <About />

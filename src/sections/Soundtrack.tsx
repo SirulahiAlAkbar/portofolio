@@ -13,7 +13,7 @@ export default function Soundtrack() {
     <section id="playlist" data-tone="dark" className="g-filament grain relative overflow-hidden text-paper">
       <div className="wrap relative">
       <div className="sec !border-t-0">
-        <SecHead squiggle="#ffe6c7" title="The soundtrack of my creative mind" note={soundtrack.note || 'Lagu yang sering saya putar sambil merakit dan belajar.'} />
+        <SecHead squiggle="#ffe6c7" title="Soundtrack" note={soundtrack.note || 'The soundtrack of my creative mind: lagu yang sering saya putar sambil merakit dan belajar.'} />
         <div onPointerEnter={() => setHot(true)} onPointerLeave={() => setHot(false)}>
           <div className="wave flex h-16 items-end gap-[3px]" aria-hidden="true">
             {bars.map((b, i) => (

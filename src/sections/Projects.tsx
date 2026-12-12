@@ -165,7 +165,7 @@ export default function Projects() {
                 >
                   <Art p={p} className="aspect-[16/10] rounded-[8px] lg:hidden" />
                   <span className="flex items-baseline justify-between gap-6">
-                    <span className="text-[clamp(28px,3vw,44px)] font-medium leading-[1.05] tracking-[-.035em] transition-transform duration-500 ease-[cubic-bezier(.22,1,.36,1)] group-hover:translate-x-2">
+                    <span className="font-display text-[clamp(38px,4.6vw,68px)] uppercase leading-[.9] transition-transform duration-500 ease-[cubic-bezier(.22,1,.36,1)] group-hover:translate-x-2">
                       {p.title}
                     </span>
                     <span className="shrink-0 text-[14px] text-stone">{p.category}</span>

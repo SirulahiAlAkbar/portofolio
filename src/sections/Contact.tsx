@@ -20,9 +20,14 @@ export default function Contact() {
   return (
     <section id="kontak" data-tone="dark" className="g-ember grain relative overflow-hidden text-paper">
       <div className="wrap relative pt-[clamp(90px,12vw,160px)]">
-        <h2 className="max-w-[16ch] text-[clamp(40px,6vw,88px)] leading-[1.02] tracking-[-.04em]">
-          <ProximityText text="Let's create something meaningful." min={500} max={900} radius={260} />
-        </h2>
+        <h2 className="sr-only">Ayo ngobrol. Let's create something meaningful.</h2>
+        <div aria-hidden="true" className="select-none">
+          <p className="giant text-[clamp(96px,21vw,330px)]">Ayo</p>
+          <p className="giant -mt-[.06em] text-right text-[clamp(96px,21vw,330px)]">Ngobrol</p>
+        </div>
+        <p className="mt-8 max-w-[34ch] text-[clamp(18px,1.6vw,22px)] leading-snug text-paper/80">
+          <ProximityText text="Let's create something meaningful." min={400} max={800} radius={220} />
+        </p>
 
         <div className="mt-14 flex flex-wrap items-center gap-x-10 gap-y-6">
           <Magnetic strength={0.3}>

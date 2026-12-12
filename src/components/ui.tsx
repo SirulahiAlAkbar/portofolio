@@ -67,12 +67,16 @@ export function Magnetic({ children, strength = 0.25 }: { children: ReactNode; s
 /* Kepala bagian: judul kecil di kolom kiri. */
 export function SecHead({ title, note, squiggle = '#ff6a1f' }: { title: string; note?: string; squiggle?: string }) {
   return (
-    <div className="lg:sticky lg:top-24 lg:self-start">
+    <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
       <h2 className="sec-title">
         <Words text={title} />
       </h2>
-      <Squiggle color={squiggle} className="mt-3" />
-      {note && <p className="sec-note">{note}</p>}
+      {note && (
+        <div className="lg:text-right">
+          <Squiggle color={squiggle} className="mb-3 lg:ml-auto" />
+          <p className="sec-note !mt-0 lg:ml-auto">{note}</p>
+        </div>
+      )}
     </div>
   );
 }

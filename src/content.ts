@@ -41,6 +41,10 @@ export const site = {
   // Kalimat pembuka di bagian atas: bagian pertama hitam, bagian kedua abu-abu
   headlineLead: 'Sirulahi, mahasiswa Teknologi Rekayasa Elektro di Sekolah Vokasi UGM.',
   headlineRest: 'Saya merakit alat kecil dengan Arduino, dari radar ultrasonik sampai portal RFID.',
+  // Bagian atas (hero): dua kata besar, label kecil, dan foto tanpa latar (PNG transparan di folder public/)
+  heroWords: ['SIRUL', 'AKBAR'] as [string, string],
+  heroTag: 'Angkatan 2026',
+  heroCutout: './pp-cutout.png', // kalau file belum ada, hero memakai foto di bawah dalam kartu
   photo: './pp.jpeg', // contoh: './foto-profil.jpg' (taruh file di folder public/)
   email: 'sirullahialakbar2006@mail.ugm.ac.id',
   socials: [

@@ -41,7 +41,7 @@ export const site = {
   // Kalimat pembuka di bagian atas: bagian pertama hitam, bagian kedua abu-abu
   headlineLead: 'Sirulahi, mahasiswa Teknologi Rekayasa Elektro di Sekolah Vokasi UGM.',
   headlineRest: 'Saya merakit alat kecil dengan Arduino, dari radar ultrasonik sampai portal RFID.',
-  photo: '', // contoh: './foto-profil.jpg' (taruh file di folder public/)
+  photo: './pp.jpeg', // contoh: './foto-profil.jpg' (taruh file di folder public/)
   email: 'sirullahialakbar2006@mail.ugm.ac.id',
   socials: [
     { label: 'LinkedIn', url: 'https://www.linkedin.com/in/sirulahialakbar' },
@@ -186,7 +186,7 @@ export const skillGroups: { group: string; items: string[] }[] = [
 
 export const soundtrack = {
   // Tempel tautan playlist Spotify, mis. 'https://open.spotify.com/playlist/37i9dQZF1DXcBWIGoYBM5M'
-  spotifyUrl: '',
+  spotifyUrl: 'https://open.spotify.com/playlist/4IDxoBmBaLQpHxnDXvHQUp',
   title: '', // judul playlist
   note: '' // satu kalimat tentang playlist ini
 };

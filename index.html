@@ -1,25 +1,314 @@
 <!DOCTYPE html>
-<html lang="id">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Sirulahi Al Akbar</title>
-    <meta name="claude:search" content="Website portofolio pribadi mahasiswa teknik elektro dengan tampilan bersih: latar putih hangat, teks arang, dan sedikit aksen oranye. Foto di bagian atas bisa ditarik, dilempar, dan beriak seperti air saat disentuh. Ada daftar proyek Arduino dengan pratinjau saat disorot dan jendela detail (proyek radar punya model 3D interaktif), pengalaman organisasi, keahlian, playlist Spotify, lab eksperimen kecil, dan kontak.">
-    <meta name="description" content="Portofolio Sirulahi Al Akbar, mahasiswa D4 Teknologi Rekayasa Elektro Sekolah Vokasi UGM. Proyek Arduino, pengalaman organisasi, dan kontak." />
-    <meta property="og:title" content="Sirulahi Al Akbar" />
-    <meta property="og:description" content="Mahasiswa D4 Teknologi Rekayasa Elektro, Sekolah Vokasi UGM. Merakit alat kecil berbasis Arduino." />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://myportosirull.vercel.app/" />
-    <meta property="og:image" content="https://myportosirull.vercel.app/pp.jpeg" />
-    <link rel="canonical" href="https://myportosirull.vercel.app/" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" />
-    <meta name="theme-color" content="#f3f1ed" />
-  </head>
-  <body class="bg-paper text-ink">
-    <div id="root"></div>
-    <noscript>Website ini membutuhkan JavaScript.</noscript>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sirulahi Al Akbar, Electrical Engineering Technology</title>
+  <meta name="description" content="Sirulahi Al Akbar, Electrical Engineering Technology student at Gadjah Mada University. Arduino projects, skills and contact.">
+  <meta name="theme-color" content="#f1f0eb">
+  <script>
+    // set theme and language before first paint, so the page never flashes the wrong room
+    (function () {
+      var t = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.dataset.theme = t;
+      var l = localStorage.getItem('lang'); if (l) document.documentElement.lang = l;
+    })();
+  </script>
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+  <link href="https://api.fontshare.com/v2/css?f[]=boska@400,500&display=swap" rel="stylesheet">
+  <link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <script type="importmap">{ "imports": { "three": "./js/vendor/three.module.js", "lenis": "./js/vendor/lenis.mjs" } }</script>
+</head>
+<body>
+  <a class="skip" href="#about" data-i18n="skip">Skip to content</a>
+  <div class="bg" id="bg" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+
+  <header class="nav" id="nav">
+    <div class="nav__bar">
+      <a href="#top" class="nav__logo"><svg viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(-24 12 12)" fill="none" stroke-linecap="round"><path d="M1.8 12a10.2 3.4 0 0 1 20.4 0" stroke="currentColor" stroke-width="1.6"/></g><circle cx="12" cy="12" r="6.2" fill="currentColor"/><g transform="rotate(-24 12 12)" fill="none" stroke-linecap="round"><path d="M1.8 12a10.2 3.4 0 0 0 20.4 0" stroke="#f4f3ee" stroke-width="3.8"/><path d="M1.8 12a10.2 3.4 0 0 0 20.4 0" stroke="currentColor" stroke-width="1.6"/></g></svg><span class="sr-only" data-field="fullName">Sirulahi Al Akbar</span></a>
+      <nav class="nav__links" aria-label="Primary">
+        <span class="nav__hov" aria-hidden="true"></span>
+        <span class="nav__ind" aria-hidden="true"></span>
+        <a href="#about" data-i18n="nav.about">About</a>
+        <a href="#projects" data-i18n="nav.projects">Projects</a>
+        <a href="#lab" data-i18n="nav.lab">Lab</a>
+        <a href="#experience" data-i18n="nav.experience">Experience</a>
+        <a href="#skills" data-i18n="nav.skills">Skills</a>
+        <a href="#contact" data-i18n="nav.contact">Contact</a>
+      </nav>
+      <div class="nav__end">
+      <button class="pill-btn nav__sound" id="playerToggle" aria-expanded="false" aria-controls="player"><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="nav__sound-label" data-i18n="nav.sound">Sound</span></button>
+      <div class="lang">
+        <button class="pill-btn lang__btn" id="langBtn" aria-haspopup="true" aria-expanded="false" aria-controls="langMenu"><span id="langNow">EN</span><span class="sr-only" data-i18n="nav.lang">Language</span></button>
+        <div class="lang__menu" id="langMenu" role="menu" hidden></div>
+      </div>
+      <button class="pill-btn" id="themeBtn" aria-label="Switch to dark theme">
+        <svg class="theme-ico" viewBox="0 0 24 24" aria-hidden="true">
+          <mask id="moonMask"><rect width="24" height="24" fill="#fff"/><circle class="moon-cut" cx="15.5" cy="8.5" r="5" fill="#000"/></mask>
+          <circle cx="12" cy="12" r="6.5" fill="currentColor" mask="url(#moonMask)"/>
+          <g class="rays" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <path d="M12 1.8v2.4M12 19.8v2.4M1.8 12h2.4M19.8 12h2.4M4.8 4.8l1.7 1.7M17.5 17.5l1.7 1.7M4.8 19.2l1.7-1.7M17.5 6.5l1.7-1.7"/>
+          </g>
+        </svg>
+      </button>
+      <button class="pill-btn nav__menu" id="menuBtn" aria-expanded="false" aria-controls="sheet" data-i18n="nav.menu">Menu</button>
+    </div>
+      <a class="nav__mail" id="navMail" href="#contact"><span class="nav__mail-text">Email</span></a>
+    </div>
+  </header>
+
+  <div class="sheet" id="sheet" hidden>
+    <nav aria-label="Menu">
+      <a href="#about" data-i18n="nav.about">About</a>
+      <a href="#projects" data-i18n="nav.projects">Projects</a>
+      <a href="#lab" data-i18n="nav.lab">Lab</a>
+      <a href="#experience" data-i18n="nav.experience">Experience</a>
+      <a href="#skills" data-i18n="nav.skills">Skills</a>
+      <a href="#contact" data-i18n="nav.contact">Contact</a>
+    </nav>
+  </div>
+
+  <div class="player" id="player" aria-label="Music player" data-i18n-aria="player.label">
+    <div class="player__info">
+      <span class="player__idx" id="trackIndex">01/03</span>
+      <p class="player__title" id="trackTitle"></p>
+      <p class="player__artist" id="trackArtist"></p>
+    </div>
+    <canvas class="player__scope" id="scope" width="220" height="36" aria-hidden="true"></canvas>
+    <div class="player__controls">
+      <button class="icon-btn" id="prevBtn" aria-label="Previous track" data-i18n-aria="player.prev"><svg viewBox="0 0 24 24"><path d="M19 5v14l-9-7zM5.5 5H8v14H5.5z" fill="currentColor"/></svg></button>
+      <button class="icon-btn icon-btn--main" id="playBtn" aria-label="Play"><svg viewBox="0 0 24 24"><use href="#i-play"/></svg></button>
+      <button class="icon-btn" id="nextBtn" aria-label="Next track" data-i18n-aria="player.next"><svg viewBox="0 0 24 24"><path d="M5 5v14l9-7zM16 5h2.5v14H16z" fill="currentColor"/></svg></button>
+      <label class="vol"><span class="sr-only" data-i18n="player.volume">Volume</span><input type="range" id="volume" min="0" max="1" step="0.01" value="0.6"></label>
+    </div>
+  </div>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M7 4h3.5v16H7zM13.5 4H17v16h-3.5z" fill="currentColor"/></symbol>
+    <symbol id="i-res" viewBox="0 0 54 18"><path d="M0 9h12l3-6 5 12 5-12 5 12 5-12 3 6h16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+  </svg>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero" id="hero" data-tone="hero">
+      <div class="hero__space" id="heroStage">
+        <canvas class="hero__canvas" id="heroCanvas" role="img" data-i18n-aria="hero.canvas" aria-label="A solar system with the Sun and eight planets."></canvas>
+        <span class="hero__tag" id="partLabel" aria-hidden="true"></span>
+        <img class="hero__fallback" id="heroFallback" alt="" hidden>
+      </div>
+      <div class="hero__copy">
+        <p class="hero__kicker" data-rise><span data-field="major">Electrical Engineering Technology</span> · <span data-field="university">Gadjah Mada University</span></p>
+        <h1 class="hero__title" id="heroTitle">Sirulahi <em>Al Akbar</em></h1>
+        <p class="hero__lead" data-rise data-field="tagline"></p>
+        <div class="hero__actions" data-rise>
+          <a class="btn btn--solid" href="#projects"><span data-i18n="hero.see">See projects</span></a>
+          <a class="btn btn--soft" id="cvBtn" href="#" download><span data-i18n="hero.cv">Download CV</span></a>
+        </div>
+        <p class="hero__hint" data-rise data-i18n="hero.hint"></p>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="sec about" id="about" data-tone="about">
+      <!-- an LED light screen in a metal frame, after reference/Screen.png; it switches on when it scrolls into view -->
+      <div class="led" id="led">
+        <div class="led__frame">
+          <div class="led__view">
+            <span class="led__art" aria-hidden="true"><i></i><i></i><i></i><b></b></span>
+            <figure class="about__photo">
+              <img id="photo" alt="" width="758" height="947" loading="lazy" decoding="async">
+            </figure>
+            <div class="led__text">
+              <h2 class="led__lead" id="aboutLead"></h2>
+              <div class="about__body" id="aboutBody"></div>
+              <div class="led__cols">
+                <div>
+                  <h3 class="h3" data-i18n="about.edu">Education</h3>
+                  <ul class="list" id="eduList"></ul>
+                </div>
+                <div>
+                  <h3 class="h3" data-i18n="about.interests">Interests</h3>
+                  <ul class="pills" id="interestList"></ul>
+                  <div class="about__hobbies" id="hobbyBlock">
+                    <h3 class="h3" data-i18n="about.hobbies">Hobbies</h3>
+                    <ul class="hobbies" id="hobbyList"></ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="work" id="projects" data-tone="projects">
+      <div class="work__pin">
+        <div class="work__head">
+          <h2 class="h2 split-wait" id="projTitle" data-split="chars" data-i18n="projects.eyebrow">Projects</h2>
+        </div>
+      </div>
+      <div class="ring" id="ring" role="region" aria-roledescription="carousel" aria-labelledby="projTitle">
+        <div class="ring__stage" id="ringStage">
+          <div class="cards" id="cards"></div>
+        </div>
+        <div class="ring__info" aria-live="polite">
+          <p class="ring__count"><span id="workNow">01</span> / <span id="workTotal">05</span></p>
+          <h3 class="ring__title" id="ringTitle"></h3>
+          <p class="ring__sum" id="ringSum"></p>
+          <ul class="tags ring__tags" id="ringTags"></ul>
+          <button class="ring__open" id="ringOpen" type="button"><span data-i18n="projects.open">View project</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+        <div class="ring__ctrl">
+          <button class="ring__btn" id="projPrev" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6 8.5 12l6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only" data-i18n="projects.prev">Previous project</span></button>
+          <button class="ring__btn ring__btn--spin" id="ringSpin" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M9 6.5v11M15 6.5v11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="i-play" d="M8.5 6v12l10-6z" fill="currentColor"/></svg><span class="sr-only" id="ringSpinLabel"></span></button>
+          <button class="ring__btn" id="projNext" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only" data-i18n="projects.next">Next project</span></button>
+        </div>
+      </div>
+    </section>
+
+    <dialog class="pv" id="pv" aria-labelledby="pvTitle">
+      <div class="pv__panel">
+        <div class="pv__media" id="pvMedia"></div>
+        <div class="pv__body">
+          <p class="pv__count"><span id="pvNow">01</span> / <span id="pvTotal">05</span></p>
+          <h3 class="pv__title" id="pvTitle"></h3>
+          <p class="pv__sum" id="pvSum"></p>
+          <p class="pv__label" data-i18n="projects.tools">Tools</p>
+          <ul class="pv__tags" id="pvTags"></ul>
+          <div class="pv__nav">
+            <button class="pv__btn" id="pvPrev" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6 8.5 12l6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only" data-i18n="projects.prev">Previous project</span></button>
+            <button class="pv__btn" id="pvNext" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only" data-i18n="projects.next">Next project</span></button>
+          </div>
+        </div>
+        <button class="pv__close" id="pvClose" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="sr-only" data-i18n="projects.close">Close</span></button>
+      </div>
+    </dialog>
+
+    <!-- LAB -->
+    <section class="sec lab" id="lab" data-tone="lab">
+      <div class="sec__head">
+        <h2 class="h2 split-wait" data-split="chars" data-i18n="lab.eyebrow">Lab</h2>
+        <p class="lab__lead" data-reveal data-i18n="lab.lead"></p>
+      </div>
+      <div class="lab__gate" id="labGate">
+        <div class="lab__door lab__door--l" aria-hidden="true"></div>
+        <div class="lab__door lab__door--r" aria-hidden="true"></div>
+        <div class="lab__gate-in">
+          <p class="lab__gate-k" data-i18n="lab.gateK"></p>
+          <p class="lab__gate-t" data-i18n="lab.gateT"></p>
+          <button class="lab__enter" id="labEnter" type="button" aria-controls="labRoom" aria-expanded="false"><span data-i18n="lab.enter">Open the lab</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12M13 7l5 5-5 5"/></svg></button>
+        </div>
+      </div>
+      <div class="lab__room" id="labRoom" hidden>
+        <div class="lab__bar">
+        <div class="lab__tabs" role="tablist" data-i18n-aria="lab.tabs">
+          <button class="lab__tab" type="button" role="tab" id="tab-elec" data-tab="elec" aria-controls="pan-elec" aria-selected="true" tabindex="0"><span data-i18n="lab.tab.elec"></span></button>
+          <button class="lab__tab" type="button" role="tab" id="tab-draw" data-tab="draw" aria-controls="pan-draw" aria-selected="false" tabindex="-1"><span data-i18n="lab.tab.draw"></span></button>
+          <button class="lab__tab" type="button" role="tab" id="tab-cube" data-tab="cube" aria-controls="pan-cube" aria-selected="false" tabindex="-1"><span data-i18n="lab.tab.cube"></span></button>
+          <button class="lab__tab" type="button" role="tab" id="tab-chess" data-tab="chess" aria-controls="pan-chess" aria-selected="false" tabindex="-1"><span data-i18n="lab.tab.chess"></span></button>
+          <span class="lab__ink" aria-hidden="true"></span>
+        </div>
+        <button class="lab-btn lab-btn--ghost lab__exit" id="labExit" type="button" aria-controls="labRoom"><span data-i18n="lab.exit">Leave the lab</span></button>
+        </div>
+        <div class="lab__pane" role="tabpanel" id="pan-elec" aria-labelledby="tab-elec">
+          <div class="tools">
+            <article class="tool">
+              <header class="tool__head"><h3 data-i18n="lab.res.title"></h3><p data-i18n="lab.res.sub"></p></header>
+              <div id="toolResistor"></div>
+            </article>
+            <article class="tool">
+              <header class="tool__head"><h3 data-i18n="lab.led.title"></h3><p data-i18n="lab.led.sub"></p></header>
+              <div id="toolLed"></div>
+            </article>
+          </div>
+        </div>
+        <div class="lab__pane" role="tabpanel" id="pan-draw" aria-labelledby="tab-draw" tabindex="0" hidden>
+          <article class="tool tool--wide">
+            <header class="tool__head"><h3 data-i18n="lab.draw.title"></h3><p data-i18n="lab.draw.sub"></p></header>
+            <div class="lab__tool"></div>
+          </article>
+        </div>
+        <div class="lab__pane" role="tabpanel" id="pan-cube" aria-labelledby="tab-cube" tabindex="0" hidden>
+          <article class="tool tool--wide">
+            <header class="tool__head"><h3 data-i18n="lab.cube.title"></h3><p data-i18n="lab.cube.sub"></p></header>
+            <div class="lab__tool"></div>
+          </article>
+        </div>
+        <div class="lab__pane" role="tabpanel" id="pan-chess" aria-labelledby="tab-chess" tabindex="0" hidden>
+          <article class="tool tool--wide">
+            <header class="tool__head"><h3 data-i18n="lab.chess.title"></h3><p data-i18n="lab.chess.sub"></p></header>
+            <div class="lab__tool"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section class="sec" id="experience" data-tone="experience">
+      <div class="sec__head">
+        <h2 class="h2 split-wait" data-split="chars" data-i18n="experience.eyebrow">Experience</h2>
+      </div>
+      <div class="exp" id="expList" data-reveal></div>
+    </section>
+
+    <!-- SKILLS -->
+    <section class="sec" id="skills" data-tone="skills">
+      <div class="sec__head">
+        <h2 class="h2 split-wait" data-split="chars" data-i18n="skills.eyebrow">Skills</h2>
+      </div>
+      <div class="skl" id="skillRows"></div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="sec contact" id="contact" data-tone="contact">
+      <canvas class="contact__sky" id="contactSky" aria-hidden="true"></canvas>
+      <h2 class="h2 split-wait" data-split="chars" data-i18n="contact.eyebrow">Contact</h2>
+      <a class="contact__mail" id="mailLink" href="#" data-reveal></a>
+      <ul class="contact__links" id="contactLinks" data-reveal></ul>
+    </section>
+  </main>
+
+  <footer class="foot" id="foot">
+    <div class="globe" id="globe">
+      <div class="globe__head">
+        <h2 class="globe__title split-wait" data-split="chars" data-i18n="globe.title">Home, campus and dreams</h2>
+        <p class="globe__lead" data-i18n="globe.lead"></p>
+      </div>
+      <canvas class="globe__canvas" id="globeCanvas" role="img" data-i18n-aria="globe.drag"></canvas>
+      <div class="globe__pins" id="globePins" role="group" data-i18n-aria="globe.places"></div>
+      <div class="globe__card" id="globeCard" aria-live="polite" hidden>
+        <p class="globe__card-top"><b data-k="name"></b><span class="globe__chip" data-k="period"></span></p>
+        <p class="globe__card-sub" data-k="place"></p>
+        <dl class="globe__stats"><div><dt data-k="timeL"></dt><dd data-k="time"></dd></div><div data-k="distBox"><dt data-k="distL"></dt><dd data-k="dist"></dd></div></dl>
+        <div class="globe__step"><button type="button" data-k="prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6 8.5 12l6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only" data-i18n="globe.prev">Previous place</span></button><button type="button" data-k="next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only" data-i18n="globe.next">Next place</span></button></div>
+      </div>
+      <div class="globe__bar">
+        <div class="globe__filter" role="group" data-i18n-aria="globe.places">
+          <button type="button" data-f="all" aria-pressed="true"><span data-i18n="globe.all">All</span> <small>6</small></button>
+          <button type="button" data-f="study" aria-pressed="false"><span data-i18n="globe.study">Study</span> <small>2</small></button>
+          <button type="button" data-f="home" aria-pressed="false"><span data-i18n="globe.homeF">Home</span> <small>1</small></button>
+          <button type="button" data-f="dream" aria-pressed="false"><span data-i18n="globe.dreamF">Dreams</span> <small>4</small></button>
+        </div>
+      </div>
+    </div>
+    <div class="foot__row">
+      <span id="footCopy"></span>
+      <span data-field="location">Bekasi, Jawa Barat</span>
+      <span><span data-i18n="foot.maps">Earth maps</span>: <a href="https://www.solarsystemscope.com/textures/" target="_blank" rel="noopener">Solar System Scope</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></span>
+      <span class="foot__end"><button class="foot__spin" id="globeToggle" type="button" aria-pressed="false" data-i18n="foot.pause">Pause Earth</button><a href="#top" data-i18n="foot.top">Back to top</a></span>
+    </div>
+  </footer>
+
+  <div class="banner" id="banner" role="alert" hidden></div>
+  <script src="js/vendor/gsap/gsap.min.js"></script>
+  <script src="js/vendor/gsap/ScrollTrigger.min.js"></script>
+  <script src="js/vendor/gsap/SplitText.min.js"></script>
+  <script type="module" src="js/main.js"></script>
+</body>
 </html>

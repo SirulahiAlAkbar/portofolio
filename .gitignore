@@ -1,2 +1,12 @@
 node_modules
-dist
+.vercel
+.env*
+kode.txt
+reference/
+/pp.png
+/CV_Sirulahi Al Akbar.pdf
+assets/images/project rc car.mp4
+assets/textures/earth_atmos_2048.jpg
+assets/textures/earth_clouds_1024.png
+assets/textures/earth_lights_2048.png
+assets/textures/earth_specular_2048.jpg

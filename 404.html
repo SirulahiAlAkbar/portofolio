@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page not found, Sirulahi Al Akbar</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#f1f0eb">
+  <script>
+    (function () {
+      var t = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+  <link href="https://api.fontshare.com/v2/css?f[]=boska@400,500&display=swap" rel="stylesheet">
+  <link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600&display=swap" rel="stylesheet">
+  <!-- absolute paths: this page is also served for missing URLs in nested folders -->
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <div class="bg" aria-hidden="true" data-tone="contact"><i></i><i></i><i></i></div>
+  <div class="grain" aria-hidden="true"></div>
+  <header class="nav">
+    <a href="/" class="nav__name">Sirulahi Al Akbar</a>
+  </header>
+  <main class="lost">
+    <div>
+      <p class="lost__code" id="code">4<em>0</em>4</p>
+      <h1 class="lost__title" id="title">This page came loose.</h1>
+      <p class="lost__text" id="text"></p>
+      <div class="lost__actions">
+        <a class="btn btn--solid" id="home" href="/"><span>Back to home</span></a>
+        <button class="btn btn--soft" id="shuffle" type="button"><span>New board</span></button>
+      </div>
+    </div>
+    <div class="board">
+      <div class="board__top"><span><span id="levelLabel">Level</span> <b id="level">1</b></span><span><span id="movesLabel">Moves</span> <b id="moves">0</b></span></div>
+      <svg class="board__svg" id="board" role="group"></svg>
+      <p class="board__msg" id="msg" aria-live="polite"></p>
+    </div>
+  </main>
+  <script src="/js/vendor/gsap/gsap.min.js"></script>
+  <script type="module" src="/js/game.js"></script>
+</body>
+</html>

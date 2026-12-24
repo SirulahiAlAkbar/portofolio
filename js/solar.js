@@ -593,7 +593,7 @@ export function createSolarScene({ canvas, hero, label, text, dark = false, gsap
   setTheme(dark);
 
   return {
-    pause, play, setTheme, intro, refresh() {},
+    pause, play, setTheme, intro, progress: cosmic.progress, refresh() {},
     setScroll(p) { scrollP = p; if (p > 0.15 && focus.idx >= 0) flyHome(); },
   };
 }

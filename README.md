@@ -286,3 +286,8 @@ Satu gradient dipakai berulang dan diambil dari scene 3D: spruce di sisi bayanga
 - Resolusi hero mulai dari 1,5x sampai 2x dan turun sendiri bila frame lambat.
 - Nebula digambar di target sendiri pada 1x, di belakang planet; butiran, bintang, dan planet tetap di resolusi penuh. Jumlah petak harus membagi habis ukuran tekstur (2048 / 8), kalau tidak muncul garis retak.
 - Tekstur planet memakai hash bilangan bulat supaya halaman lebih cepat terbuka.
+
+## v37: layar loading
+
+- Tata surya kecil di `#loader` (`index.html`, gaya di akhir `css/style.css`). Garis orbit luar mengikuti kemajuan yang sebenarnya: skrip, bumi, adegan hero, lalu tekstur nebula. Tidak ada jeda buatan.
+- Selesai saat nebula siap, paling lama 6 detik setelah adegan siap. Bila skrip gagal, layar hilang sendiri setelah 15 detik. Tanpa JavaScript layar tidak muncul.

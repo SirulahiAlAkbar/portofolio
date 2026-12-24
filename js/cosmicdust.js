@@ -40,6 +40,7 @@ function createBake(renderer, size, tiles) {
   let k = 0;
   return {
     texture: rt.texture,
+    progress: () => k / (tiles * tiles),
     // bakes the next tile; true once the whole texture is there
     step() {
       if (k >= tiles * tiles) return true;
@@ -207,7 +208,7 @@ export function createCosmicDust({ renderer, reduce }) {
 
   let done = false;
   return {
-    nebula: group, grains, grow: U.grow,
+    nebula: group, grains, grow: U.grow, progress: baked.progress,
     update({ dt, width, height, narrow, lean, on, yaw, scroll, focus, sun }) {
       if (!done) done = baked.step();
       else if (U.ready.value < 1) U.ready.value = reduce ? 1 : Math.min(1, U.ready.value + Math.max(dt, 0.008) * 1.2);

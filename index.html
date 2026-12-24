@@ -12,6 +12,9 @@
       var t = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
       document.documentElement.dataset.theme = t;
       var l = localStorage.getItem('lang'); if (l) document.documentElement.lang = l;
+      // loading screen: only with JavaScript, and never longer than this even if a script fails
+      document.documentElement.classList.add('is-loading');
+      setTimeout(function () { document.documentElement.classList.remove('is-loading'); }, 15000);
     })();
   </script>
   <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
@@ -23,6 +26,17 @@
   <script type="importmap">{ "imports": { "three": "./js/vendor/three.module.js", "lenis": "./js/vendor/lenis.mjs" } }</script>
 </head>
 <body>
+  <div class="loader" id="loader" role="status">
+    <div class="loader__sys" aria-hidden="true">
+      <svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="34"/><circle cx="100" cy="100" r="60"/><circle cx="100" cy="100" r="90"/><circle class="loader__bar" cx="100" cy="100" r="90" pathLength="1"/></svg>
+      <i class="loader__sun"></i>
+      <b style="--r: 34%; --s: 7px; --t: 2.4s; --a: 40deg; --c: #c99a6b"></b>
+      <b style="--r: 60%; --s: 11px; --t: 4.6s; --a: 200deg; --c: #7fb0c4"></b>
+      <b style="--r: 90%; --s: 15px; --t: 8s; --a: 300deg; --c: #8fc4b2"></b>
+    </div>
+    <p class="loader__name" aria-hidden="true">Sirulahi Al Akbar</p>
+    <span class="sr-only" data-i18n="loading">Loading</span>
+  </div>
   <a class="skip" href="#about" data-i18n="skip">Skip to content</a>
   <div class="bg" id="bg" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="grain" aria-hidden="true"></div>

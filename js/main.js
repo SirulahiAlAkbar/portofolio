@@ -232,16 +232,21 @@ function heroIntro() {
   const rise = () => $$('[data-rise]').forEach((e, i) => { e.style.setProperty('--d', `${i * 110}ms`); e.classList.add('is-in'); });
   if (!G || reduce) { scene?.intro?.(); rise(); return; }
   const split = SplitText.create('#heroTitle', { type: 'chars,words', mask: 'words', aria: 'none' });
+  // a moving letter is not painted by its parent's text gradient, so each one carries its own slice of it
+  const em = $('#heroTitle em'), box = em.getBoundingClientRect(), paint = getComputedStyle(em).backgroundImage;
+  split.chars.filter((c) => em.contains(c)).map((c) => [c, c.getBoundingClientRect().left - box.left]).forEach(([c, x]) => {
+    Object.assign(c.style, { backgroundImage: paint, backgroundSize: `${box.width}px 100%`, backgroundPosition: `${-x}px 0`, backgroundRepeat: 'no-repeat', webkitBackgroundClip: 'text', backgroundClip: 'text', paddingRight: '0.08em', marginRight: '-0.08em' });
+  });
   // the capsule opens out from its middle, then the labels rise letter by letter
   gsap.timeline({ delay: 0.25 })
     .fromTo('.nav__bar', { clipPath: 'inset(0% 46% 0% 46% round 999px)' }, { clipPath: 'inset(0% 0% 0% 0% round 999px)', duration: 1.2, ease: 'expo.inOut', clearProps: 'clipPath' })
     .from('.nav__logo', { scale: 0.4, rotate: -90, duration: 1, ease: 'expo.out', clearProps: 'transform' }, 0.35)
     .from('.nav__links .roll__c, .nav__mail .roll__c', { yPercent: 110, duration: 0.9, ease: 'expo.out', stagger: 0.012, clearProps: 'transform' }, 0.6)
     .from('.nav__end > *', { autoAlpha: 0, y: 8, duration: 0.6, stagger: 0.06, ease: 'power2.out', clearProps: 'transform,opacity,visibility' }, 0.8);
-  const tl = gsap.timeline({ defaults: { ease: 'expo.out' }, onComplete: () => split.revert() });
+  const tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
   tl.addLabel('page', 0.5)
     .from('.hero__copy .hero__kicker', { y: 24, autoAlpha: 0, duration: 1, ease: 'expo.out' }, 'page-=0.1')
-    .from(split.chars, { yPercent: 115, rotate: 7, duration: 1.3, stagger: 0.035 }, 'page')
+    .from(split.chars, { yPercent: 115, rotate: 7, duration: 1.3, stagger: 0.035, onComplete: () => split.revert() }, 'page')
     .add(rise, 'page+=0.5');
   const space = scene?.intro?.();
   if (space) tl.add(space, 'page-=0.45');
@@ -1005,7 +1010,27 @@ function initSky() {
   });
 }
 
+/* ---------- loading screen ---------- */
+const root = document.documentElement;
+// moves the orbit line, then lets the browser paint it before the next heavy step
+const loaded = (p) => { $('#loader').style.setProperty('--p', p); return new Promise((r) => { requestAnimationFrame(() => setTimeout(r)); setTimeout(r, 120); }); };
+async function leaveLoader() {
+  // wait for the nebula, unless the page opened further down where the hero does not run
+  const until = performance.now() + 6000;
+  while (scene && root.classList.contains('is-loading') && scrollY < innerHeight && scene.progress() < 1 && performance.now() < until) await loaded(0.6 + scene.progress() * 0.4);
+  await loaded(1);
+  const el = $('#loader');
+  if (root.classList.contains('is-loading')) {
+    el.classList.add('is-leaving');
+    root.classList.remove('is-loading');
+    setTimeout(() => el.remove(), 900);
+  } else el.remove();
+  lenis?.start();
+}
+
+await loaded(0.2);
 initScroll();
+lenis?.stop();
 initMenu();
 initLang();
 initTheme();
@@ -1015,7 +1040,9 @@ initLed();
 initWork();
 initVideos();
 initSky();
+await loaded(0.3);
 initGlobe();
+await loaded(0.45);
 labRoom = initLabRoom(() => t);
 try { initPlayer(D.playlist); } catch (err) { console.warn('Player unavailable:', err); $('#playerToggle')?.remove(); }
 
@@ -1031,7 +1058,9 @@ try {
 } catch (err) { console.warn('3D scene unavailable:', err); fallback(); }
 
 fx = initFx({ gsap: G ? gsap : null, ScrollTrigger: G ? ScrollTrigger : null });
+await loaded(0.6);
+await leaveLoader();
 heroIntro();
 headingReveals();
 scrollMotion();
-if (G) addEventListener('load', () => ScrollTrigger.refresh());
+if (G) { if (document.readyState === 'complete') ScrollTrigger.refresh(); else addEventListener('load', () => ScrollTrigger.refresh()); }
